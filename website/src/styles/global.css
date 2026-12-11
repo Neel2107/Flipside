@@ -845,7 +845,7 @@ h2 {
 }
 
 .is-single .icon-stage .glyph {
-  opacity: 0.3;
+  opacity: 0;
 }
 
 .toggle {

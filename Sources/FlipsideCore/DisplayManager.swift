@@ -32,6 +32,15 @@ public enum DisplaySetup: Equatable, Sendable {
         return nil
     }
 
+    /// Whether anything besides one display is connected, even a setup Flipside can't flip.
+    public var hasSecondDisplay: Bool {
+        switch self {
+        case .single: false
+        case .pair, .mirrored: true
+        case let .unsupported(count): count > 1
+        }
+    }
+
     /// How the satellite currently sits against the anchor.
     public var placement: Placement? {
         pair.flatMap { Placement(anchor: $0.anchor.frame, satellite: $0.satellite.frame) }

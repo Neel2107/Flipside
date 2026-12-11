@@ -2,6 +2,10 @@
 
 Each release publishes its section here as the GitHub release notes.
 
+## 0.1.4 — 2026-12-11
+
+- The menu bar icon hides while only one display is connected and comes back when you plug one in. Mirrored and three-display setups keep it, so you can see why Flipside can't flip. To reach the panel with one display, open Flipside again from Spotlight, Raycast or Finder.
+
 ## 0.1.3 — 2026-10-29
 
 - A new app icon: an aluminium keycap whose legend is the arrangement, the monitor with the MacBook in orange beside it.

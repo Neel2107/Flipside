@@ -151,6 +151,15 @@ private func display(_ id: UInt32, _ frame: CGRect, builtin: Bool = false, main:
         #expect(DisplayManager.setup(from: [], mirrored: false) == .unsupported(count: 0))
     }
 
+    @Test func secondDisplayCountsEvenWhenItCantBeFlipped() {
+        let third = display(3, CGRect(origin: CGPoint(x: 2560, y: 0), size: dell))
+        #expect(!DisplayManager.setup(from: [laptop], mirrored: false).hasSecondDisplay)
+        #expect(!DisplayManager.setup(from: [], mirrored: false).hasSecondDisplay)
+        #expect(DisplayManager.setup(from: [laptop, external], mirrored: false).hasSecondDisplay)
+        #expect(DisplayManager.setup(from: [laptop, external], mirrored: true).hasSecondDisplay)
+        #expect(DisplayManager.setup(from: [laptop, external, third], mirrored: false).hasSecondDisplay)
+    }
+
     @Test func mainDisplayStaysAtTheOriginWhenTheExternalIsMain() {
         let origins = DisplayManager.origins(for: Layouts.standard.second, anchor: external, satellite: laptop)
         #expect(origins.count == 2)

@@ -29,6 +29,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             MainActor.assumeIsolated { model?.refresh() }
         }
     }
+
+    func applicationShouldHandleReopen(_ sender: NSApplication, hasVisibleWindows flag: Bool) -> Bool {
+        controller?.reveal()
+        return false
+    }
 }
 
 MainActor.assumeIsolated {

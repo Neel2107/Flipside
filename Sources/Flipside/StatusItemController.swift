@@ -44,6 +44,20 @@ final class StatusItemController: NSObject, NSPopoverDelegate {
         popover.contentViewController = host
 
         model.arrangementDidChange = { [weak self] in self?.updateIcon() }
+        updateVisibility()
+    }
+
+    /// Opening Flipside again shows the panel. While the icon is hidden it's the only way in.
+    func reveal() {
+        statusItem.isVisible = true
+        guard !popover.isShown else { return }
+        // Let the menu bar place the icon before the panel is anchored to it.
+        DispatchQueue.main.async { [weak self] in self?.showPopover() }
+    }
+
+    /// The icon shows only while a second display is connected, or while its panel is open.
+    private func updateVisibility() {
+        statusItem.isVisible = model.setup.hasSecondDisplay || popover.isShown
     }
 
     /// Switches to the other arrangement without opening the panel.
@@ -98,7 +112,6 @@ final class StatusItemController: NSObject, NSPopoverDelegate {
     }
 
     private func togglePopover() {
-        guard let button = statusItem.button else { return }
         if popover.isShown {
             popover.performClose(nil)
             return
@@ -106,7 +119,11 @@ final class StatusItemController: NSObject, NSPopoverDelegate {
         // A click on the icon while the panel is open dismisses it (it's transient) and then
         // arrives here; without this the panel would close and immediately reopen.
         guard Date().timeIntervalSince(popoverClosedAt) > 0.25 else { return }
+        showPopover()
+    }
 
+    private func showPopover() {
+        guard let button = statusItem.button else { return }
         model.refresh()
         model.isPanelOpen = true
         NSApp.activate()
@@ -117,9 +134,11 @@ final class StatusItemController: NSObject, NSPopoverDelegate {
     func popoverDidClose(_ notification: Notification) {
         popoverClosedAt = Date()
         model.isPanelOpen = false
+        updateVisibility()
     }
 
     private func updateIcon() {
+        updateVisibility()
         guard let button = statusItem.button else { return }
         button.appearsDisabled = model.setup.pair == nil
 

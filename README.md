@@ -32,7 +32,7 @@ macOS remembers one arrangement for a pair of displays. Slide your MacBook from 
 - **A confirmation where you're looking.** Rearranging displays moves nothing you can see, so each flip shows a brief confirmation on the screen your pointer is on, not always the main one.
 - **Your pointer stays on its screen.** macOS keeps the pointer's coordinates when screens move, which can leave it on the wrong display or on none. Flipside puts it back on the same spot of the same screen.
 - **The same shape at any resolution.** Positions are stored as a share of the shared edge, not in points, so "centred" stays centred if you change either display's resolution.
-- **An icon that shows the arrangement.** The menu bar icon draws the layout you're in and reshapes itself when it changes. It dims while only one display is connected.
+- **An icon that shows the arrangement.** The menu bar icon draws the layout you're in and reshapes itself when it changes. It hides while only one display is connected; open Flipside again to bring it back for its settings.
 - **Nothing else moves.** The display with the menu bar stays the main display in both arrangements, so the menu bar and Dock never jump screens.
 
 ## Using it

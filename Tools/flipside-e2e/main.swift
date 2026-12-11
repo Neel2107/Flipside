@@ -10,7 +10,8 @@ import FlipsideCore
 //   flipside-e2e --stand-in <secs> --at <x>,<y>
 //                                   ...with the built-in display at that offset from it
 //
-// The virtual display disappears when this process exits. The checks apply arrangements for
+// The virtual display disappears when this process exits, but macOS removes it only while a
+// display is awake: run this with the screen locked or asleep and it lingers until wake. The checks apply arrangements for
 // the session only, so they write nothing to the system's saved display preferences.
 
 func pump(_ seconds: TimeInterval) {
