@@ -40,3 +40,9 @@ The Vercel project `flipside` is connected to the GitHub repository, so every pu
 deploys to flipside.itsneel.com. It builds from the repository root with `vercel.json`, and
 `.vercelignore` limits the upload to this folder plus the two files it reads. To deploy by hand
 from a checkout, run `bunx vercel@latest deploy --prod` in the repository root.
+
+## Analytics
+
+The site counts visits and clicks through PostHog, without cookies. It only loads when
+`PUBLIC_POSTHOG_KEY` is set at build time, so local builds and forks send nothing.
+`src/scripts/analytics.ts` lists what is counted.
